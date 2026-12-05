@@ -1,5 +1,7 @@
 # Sportacus
 
+*Built August 2026 · in daily use since*
+
 A home workout tracker for a 9-week bodyweight plan, built as a single HTML file that runs in the browser and can be added to a phone's home screen like an app.
 
 **Live:** https://nagy354.github.io/personal-workout/
