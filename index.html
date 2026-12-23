@@ -5,109 +5,121 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#171B3D">
+<meta name="theme-color" content="#9fd4f1">
 <title>Sportacus</title>
 <meta name="description" content="A 9-week home workout tracker: daily plan, exercise timer, push-up ladder and weight log. Works offline, no account.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sportacus: 9-week home workout tracker">
 <meta property="og:description" content="Daily plan, exercise timer, push-up ladder and weight log. Works offline, no account.">
 <meta property="og:url" content="https://nagy354.github.io/personal-workout/">
-<meta property="og:image" content="https://nagy354.github.io/personal-workout/icon-512.png">
+<meta property="og:image" content="https://nagy354.github.io/personal-workout/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
-
 <style>
-  :root {
-    --ink:#171B3D; --raised:#232A55; --line:#343C6E;
-    --chili:#E63329; --chili-dim:#7A2320; --bone:#F2EDE4; --mute:#8890C4;
-  }
+  /* A radio-exercise card: the stamp card children in Japan wear on a string all summer,
+     one stamp per morning. Light blue card, navy print, red teacher's ink. */
+  @font-face { font-family:Maru; font-weight:500; src:url(maru-500.woff2) format("woff2"); font-display:swap; }
+  @font-face { font-family:Maru; font-weight:900; src:url(maru-900.woff2) format("woff2"); font-display:swap; }
+  :root { --card:#9fd4f1; --deep:#7fc0e4; --print:#14326f; --soft:#33538f; --red:#e02b20; --flower:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cg fill=%22none%22 stroke=%22%23e02b20%22 stroke-width=%225.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M53.3 52.3L53.0 53.3L52.3 54.3L51.4 55.1L50.2 55.7L48.8 56.1L47.2 56.0L45.6 55.5L44.1 54.6L42.8 53.3L41.8 51.6L41.2 49.7L41.1 47.5L41.5 45.3L42.5 43.2L44.1 41.3L46.1 39.7L48.5 38.7L51.3 38.2L54.1 38.4L56.9 39.3L59.5 40.9L61.8 43.2L63.4 46.0L64.5 49.2L64.7 52.6L64.1 56.1L62.6 59.5L60.3 62.5L57.4 64.9L53.8 66.7L49.8 67.5L45.6 67.4L41.5 66.3L37.7 64.2L34.3 61.2L31.7 57.4L30.1 53.1L29.5 48.3L30.0 43.5L31.7 38.8L34.5 34.5L38.3 31.0L42.9 28.4L48.1 26.9L53.6 26.6L59.1 27.7L64.2 30.0L68.8 33.6L72.5 38.2L75.0 43.7L76.3 49.6L76.0 55.9L74.4 61.9L71.3 67.5L66.9 72.4L61.4 76.1L55.1 78.4L48.3 79.3L41.5 78.5L34.9 76.1L28.9 72.2L24.0 66.9L20.3 60.6%22/%3E%3Cpath d=%22M56.6 11.6A14.6 14.6 0 0 1 79.8 24.8A14.6 14.6 0 0 1 89.0 49.9A14.6 14.6 0 0 1 80.0 75.0A14.6 14.6 0 0 1 56.9 88.4A14.6 14.6 0 0 1 30.6 83.8A14.6 14.6 0 0 1 13.4 63.5A14.6 14.6 0 0 1 13.3 36.8A14.6 14.6 0 0 1 30.4 16.3A14.6 14.6 0 0 1 56.6 11.6%22/%3E%3C/g%3E%3C/svg%3E"); --circle:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cpath d=%22M58 13C30 7 12 28 14 52s22 38 42 34 32-24 29-42S66 14 44 15%22 fill=%22none%22 stroke=%22%23e02b20%22 stroke-width=%228%22 stroke-linecap=%22round%22/%3E%3C/svg%3E"); --tick:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cpath d=%22M12 52c10 6 17 16 23 30C44 52 62 26 92 8%22 fill=%22none%22 stroke=%22%23e02b20%22 stroke-width=%2212%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"); }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html,body { margin:0; background:var(--ink); }
-  body {
-    font-family:Karla, system-ui, sans-serif; color:var(--bone);
-    font-size:16px; line-height:1.45; padding:18px 16px 34px;
-    max-width:520px; margin:0 auto; -webkit-user-select:none; user-select:none;
-    padding-bottom:96px;
-  }
-  h1,h2,.big,.digits { font-family:Anton, Impact, sans-serif; font-weight:400; letter-spacing:.01em; }
-  .date { color:var(--mute); font-size:14px; }
-  h1 { font-size:46px; line-height:.92; margin:4px 0 6px; }
-  .sub { color:var(--mute); font-size:14px; margin:0 0 22px; }
+  html,body { margin:0; background:var(--card); }
+  body { font-family:Maru, "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", system-ui, sans-serif; font-weight:500; color:var(--print); font-size:16px; line-height:1.5; max-width:520px; margin:0 auto; padding:74px 18px 112px; -webkit-user-select:none; user-select:none; position:relative; }
+  /* the punched hole and the string it hangs from */
+  body::before { content:""; position:absolute; left:50%; top:0; width:150px; height:58px; margin-left:-75px; background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 150 58%22%3E%3Cpath d=%22M8-6 70 41M142-6 80 41%22 stroke=%22%23fff%22 stroke-width=%225%22/%3E%3Ccircle cx=%2275%22 cy=%2244%22 r=%2212.5%22 fill=%22%23fff%22 stroke=%22%2314326f%22 stroke-width=%222.5%22/%3E%3Cpath d=%22M70 41c-2 6 2 9 5 9s7-3 5-9%22 fill=%22none%22 stroke=%22%23c9d6df%22 stroke-width=%225%22/%3E%3C/svg%3E") no-repeat; }
+  h1,h2,.big,.digits { font-weight:900; }
+  .date { margin:0; font-size:16px; }
+  h1 { font-size:45px; line-height:1.05; margin:0 0 6px; }
+  .sub { font-size:15px; margin:0 0 18px; color:var(--soft); }
 
-  .row { display:flex; align-items:stretch; border-top:1px solid var(--line); }
-  .row:last-of-type { border-bottom:1px solid var(--line); }
-  .ex {
-    flex:1; display:flex; align-items:center; gap:13px; text-align:left;
-    background:none; border:0; padding:15px 2px; color:var(--bone); font:inherit; cursor:pointer;
-  }
-  .box { flex:none; width:21px; height:21px; border:1.5px solid var(--mute); display:grid; place-items:center; font-size:13px; color:var(--ink); }
-  .ex[aria-pressed="true"] .box { background:var(--chili); border-color:var(--chili); }
-  .ex[aria-pressed="true"] .name { text-decoration:line-through; color:var(--mute); }
-  .name { flex:1; }
-  .reps { color:var(--mute); font-size:14px; flex:none; }
-  .clock { flex:none; width:52px; background:none; border:0; border-left:1px solid var(--line); color:var(--mute); font:inherit; font-size:19px; cursor:pointer; }
-  .clock:active { color:var(--chili); }
+  .row { display:flex; align-items:stretch; background:#fff; border:2px solid var(--print); border-bottom-width:0; }
+  .row:has(+ :not(.row)), .row:last-child { border-bottom-width:2px; }
+  .ex { flex:1; display:flex; align-items:center; gap:13px; text-align:left; background:none; border:0; padding:13px 13px; color:inherit; font:inherit; cursor:pointer; }
+  .box { flex:none; width:25px; height:25px; border:2px solid var(--print); position:relative; font-size:0; }
+  .ex[aria-pressed="true"] .box::after { content:""; position:absolute; left:-3px; top:-13px; width:42px; height:36px; background:var(--tick) center/contain no-repeat; }
+  .name { flex:1; font-weight:900; }
+  .ex[aria-pressed="true"] .name { color:var(--soft); font-weight:500; }
+  .reps { font-size:15px; flex:none; }
+  .clock { flex:none; width:54px; background:none; border:0; border-left:2px solid var(--print); cursor:pointer; padding:0; display:grid; place-items:center; }
+  .clock svg { width:25px; height:25px; }
 
-  .btn { display:block; width:100%; margin-top:20px; padding:17px; background:var(--chili); color:#fff; border:0; font-family:Anton,sans-serif; font-size:21px; letter-spacing:.02em; cursor:pointer; }
-  .btn[disabled] { background:var(--chili-dim); color:#d8b6b3; cursor:default; }
-  .btn.ghost { background:none; border:1.5px solid var(--line); color:var(--bone); }
-  .quiet { display:block; width:100%; margin-top:12px; padding:10px; background:none; border:0; color:var(--mute); font:inherit; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
-  button:focus-visible, input:focus-visible { outline:2px solid var(--bone); outline-offset:2px; }
+  .btn { display:block; width:100%; margin-top:18px; padding:15px 12px 16px; background:var(--red); color:#fff; border:0; font:900 20px/1.2 Maru, sans-serif; cursor:pointer; }
+  .btn[disabled] { background:none; color:var(--soft); border:2px dashed var(--soft); cursor:default; }
+  .btn.ghost { background:#fff; border:2px solid var(--print); color:var(--print); font-size:17px; padding:11px; }
+  .btn:active:not([disabled]) { translate:0 2px; }
+  .quiet { display:block; width:100%; margin-top:10px; padding:10px; background:none; border:0; color:inherit; font:inherit; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible { outline:3px solid var(--red); outline-offset:2px; }
 
-  .card { background:var(--raised); padding:18px; margin-top:22px; }
-  .card h2 { font-size:22px; margin:0 0 8px; }
-  .card p { margin:0; color:var(--mute); font-size:15px; }
-  .done { text-align:center; padding:30px 10px; }
-  .done .big { font-size:40px; color:var(--chili); }
+  .card { background:#fff; border:2px solid var(--print); padding:15px 16px 18px; margin-top:18px; }
+  .card + .row { margin-top:18px; }
+  .card h2 { font-size:21px; line-height:1.25; margin:0 0 5px; }
+  .card p { margin:0; font-size:15.5px; }
+  .done { text-align:center; padding:24px 18px 24px; }
+  .done .big { font-size:30px; line-height:1.2; display:block; margin:8px 0 4px; }
+  .stamp { display:block; width:158px; height:158px; margin:0 auto; background:var(--flower) center/contain no-repeat; rotate:-7deg; }
+  .stamp.floor { background-image:var(--circle); }
+  .stamp.off { background:none; font-size:112px; line-height:158px; font-weight:900; color:var(--red); }
+  .stamp.new { animation:stamp .26s cubic-bezier(.3,0,.5,1); }
+  @keyframes stamp { from { transform:scale(2.3); opacity:0; } 70% { transform:scale(.93); opacity:1; } to { transform:none; } }
 
-  .digits { font-size:88px; line-height:1; text-align:center; margin:26px 0 4px; font-variant-numeric:tabular-nums; }
-  .digits.ringing { color:var(--chili); }
-  .tmode { display:flex; gap:4px; margin-bottom:6px; }
-  .tmode button { flex:1; padding:11px; background:none; border:1px solid transparent; color:var(--mute); font:inherit; cursor:pointer; }
-  .tmode button[aria-current="true"] { color:var(--bone); border-color:var(--line); background:var(--raised); }
-  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
-  .chip { padding:11px 15px; background:none; border:1px solid var(--line); color:var(--bone); font:inherit; font-size:15px; cursor:pointer; }
-  .chip[aria-current="true"] { border-color:var(--chili); color:var(--chili); }
+  /* a stopwatch, with its crown */
+  .watch { position:relative; width:270px; height:270px; margin:46px auto 14px; border-radius:50%; border:7px solid var(--print); background:radial-gradient(closest-side,#fff 80%,#0000 80.6%), conic-gradient(var(--red) calc(var(--p,0)*1turn),#fff 0); display:grid; place-items:center; }
+  .watch::before { content:""; position:absolute; left:50%; top:-37px; width:52px; height:21px; margin-left:-26px; background:var(--print); border-radius:5px 5px 0 0; box-shadow:inset 0 0 0 100px var(--print), 0 10px 0 -3px var(--print); clip-path:polygon(0 0,100% 0,100% 62%,68% 62%,68% 160%,32% 160%,32% 62%,0 62%); height:32px; }
+  .digits { font-size:74px; line-height:1; font-variant-numeric:tabular-nums; }
+  .digits.ringing { color:var(--red); }
+  .tmode { display:flex; }
+  .tmode button { flex:1; padding:11px; background:#fff; border:2px solid var(--print); color:inherit; font:inherit; cursor:pointer; }
+  .tmode button + button { border-left:0; }
+  .tmode button[aria-current="true"] { background:var(--print); color:#fff; font-weight:900; }
+  .chips { display:grid; grid-template-columns:repeat(6,1fr); margin-top:16px; border:2px solid var(--print); background:#fff; }
+  .chip { padding:11px 0; background:none; border:0; border-left:2px solid var(--print); color:inherit; font:inherit; font-size:15px; cursor:pointer; }
+  .chip:first-child { border-left:0; }
+  .chip[aria-current="true"] { font-weight:900; background:var(--circle) center/46px 40px no-repeat; }
   .pair { display:flex; gap:8px; margin-top:18px; }
   .pair .btn { margin-top:0; }
 
-  .grid { display:grid; grid-template-columns:repeat(9,1fr); gap:4px; margin-top:12px; }
-  .cell { aspect-ratio:1; border:1px solid var(--line); }
-  .cell.full { background:var(--chili); border-color:var(--chili); }
-  .cell.floor { background:var(--chili-dim); border-color:var(--chili-dim); }
-  .cell.rest { background:var(--line); }
-  .cell.missed { border-color:#2b3160; }
-  .cell.today { outline:2px solid var(--bone); outline-offset:1px; }
+  .grid { display:grid; grid-template-columns:repeat(7,1fr); margin-top:18px; border:solid var(--print); border-width:2px 0 0 2px; background:#fff; }
+  .grid.week { margin:0 0 20px; }
+  .day { font-size:13px; text-align:center; background:var(--deep); border:solid var(--print); border-width:0 2px 2px 0; }
+  .day.sun, .cell.sun { color:var(--red); }
+  .cell { position:relative; aspect-ratio:1; border:solid var(--print); border-width:0 2px 2px 0; font-size:12px; line-height:1; padding:4px 0 0 5px; }
+  .cell.rest, .cell.sun { background:#dceffa; }
+  .cell.missed { color:#8aa0c2; }
+  .cell.full::after, .cell.floor::after { content:""; position:absolute; inset:5%; background:var(--flower) center/contain no-repeat; rotate:-9deg; mix-blend-mode:multiply; }
+  .cell.floor::after { background-image:var(--circle); inset:16%; }
+  .cell.full:nth-child(3n)::after { rotate:14deg; translate:3% -4%; } .cell.full:nth-child(4n)::after { rotate:-24deg; translate:-4% 5%; } .cell.full:nth-child(5n)::after { rotate:33deg; translate:2% 6%; }
+  .cell.off::after { content:"休"; position:absolute; inset:0; display:grid; place-items:center; font-size:24px; font-weight:900; color:var(--red); rotate:-6deg; }
+  .cell.today { box-shadow:inset 0 0 0 4px #ffd53d; }
 
-  .stats { display:flex; gap:20px; margin-top:24px; }
-  .stat .big { font-size:34px; display:block; line-height:1; }
-  .stat .lbl { color:var(--mute); font-size:13px; }
+  .stats { display:flex; border:2px solid var(--print); background:#fff; }
+  .stat { flex:1; padding:8px 8px 10px; text-align:center; border-left:2px solid var(--print); }
+  .stat:first-child { border-left:0; }
+  .stat .big { font-size:36px; display:block; line-height:1.15; }
+  .stat .lbl { font-size:14px; }
 
-  .rung { display:flex; gap:11px; padding:9px 0; border-top:1px solid var(--line); font-size:15px; }
-  .rung .n { color:var(--mute); flex:none; width:16px; }
-  .rung.now .n { color:var(--chili); }
-  .rung.past { color:var(--mute); }
-  .rung.future { color:#565f96; }
+  .rung { display:flex; gap:11px; padding:7px 0; border-top:1px solid var(--deep); font-size:15.5px; }
+  .rung:first-of-type { margin-top:12px; }
+  .rung .n { flex:none; width:30px; height:25px; display:grid; place-items:center; }
+  .rung.now { font-weight:900; } .rung.now .n { background:var(--circle) center/contain no-repeat; }
+  .rung.past .n { background:var(--tick) center/24px no-repeat; color:#0000; }
+  .rung.future { color:#5f7aa8; }
 
-  input[type=number] { width:100%; padding:14px; margin-top:10px; background:var(--ink); border:1.5px solid var(--line); color:var(--bone); font:inherit; font-size:17px; user-select:text; }
-  textarea { width:100%; height:78px; padding:12px; margin-top:12px; background:var(--ink); border:1.5px solid var(--line); color:var(--bone); font:inherit; font-size:14px; user-select:text; resize:none; }
-  .notice { color:var(--chili); font-size:14px; margin-top:12px; }
-  nav {
-    position:fixed; left:50%; transform:translateX(-50%); bottom:0; z-index:20;
-    width:100%; max-width:520px; display:flex; gap:4px;
-    background:var(--ink); border-top:1px solid var(--line);
-    padding:9px 16px calc(9px + env(safe-area-inset-bottom));
-  }
-  nav button { flex:1; padding:11px; background:none; border:1px solid transparent; color:var(--mute); font:inherit; cursor:pointer; }
-  nav button[aria-current="true"] { color:var(--bone); border-color:var(--line); background:var(--raised); }
-  .wlist { margin-top:14px; font-size:15px; }
-  .wrow { display:flex; justify-content:space-between; padding:8px 0; border-top:1px solid var(--line); color:var(--mute); }
-  .wrow b { color:var(--bone); font-weight:600; }
-  .err { color:var(--chili); font-size:14px; margin-top:14px; }
+  input[type=number], textarea { width:100%; padding:12px; margin-top:10px; background:#fff; border:2px solid var(--print); border-radius:0; color:var(--print); font:inherit; font-size:17px; user-select:text; -webkit-user-select:text; }
+  textarea { height:78px; font-size:15px; resize:none; }
+  ::placeholder { color:#6a82ad; opacity:1; }
+  .notice, .err { color:#b81a10; font-weight:900; font-size:15px; margin-top:12px; }
+  nav { position:fixed; left:50%; transform:translateX(-50%); bottom:0; z-index:20; width:100%; max-width:520px; display:flex; background:#fff; border-top:2px solid var(--print); padding-bottom:env(safe-area-inset-bottom); }
+  nav button { flex:1; padding:15px 4px 16px; background:none; border:0; border-left:2px solid var(--print); color:inherit; font:inherit; cursor:pointer; }
+  nav button:first-child { border-left:0; }
+  nav button[aria-current="true"] { background:var(--print); color:#fff; font-weight:900; }
+  .wlist { margin-top:18px; border:2px solid var(--print); background:#fff; padding:2px 14px; }
+  .wrow { display:flex; justify-content:space-between; padding:7px 0; border-top:1px solid var(--deep); }
+  .wrow:first-child { border-top:0; } .wrow b { font-weight:900; }
+  @media (min-width:560px) { nav { border-left:2px solid var(--print); border-right:2px solid var(--print); } }
+  @media (prefers-reduced-motion:reduce) { .stamp.new { animation:none; } }
 </style>
 </head>
 <body>
@@ -119,16 +131,15 @@ const KEY='sportacus:state', PLAN_DAYS=63; /* 9 weeks, counted from each person'
 const PHASE1=[['Knee push-ups','2 × 8',0],['Bodyweight squats','2 × 12',0],['Reverse snow angels','2 × 10',0],
   ['Plank','2 × 20 sec',20]];
 const PHASE2=[['Push-ups','3 × 10',0],['Bodyweight squats','3 × 15',0],['Reverse snow angels','3 × 12',0],
-  ['Single-leg glute bridge','2 × 12 / leg',0]];
-const LADDER=['Knee push-ups','Negatives — lower as slowly as you can','Full push-ups',
+  ['Single-leg glute bridge','2 × 12 per leg',0]];
+const LADDER=['Knee push-ups','Negatives, lowering as slowly as you can','Full push-ups',
   'Full push-ups, 3-second lowering','Full push-ups, 2-second pause at the bottom','Diamond push-ups','Archer push-ups'];
 
-let S=null, tab='today', saveError=false, notice='';
+let S=null, tab='today', saveError=false, notice='', stamped=false;   /* stamped: play the stamp once */
 
-/* ---- storage: Claude's store when inside Claude, browser storage when standalone ---- */
 const store={
-  async get(k){ if(window.storage){const r=await window.storage.get(k); return r?r.value:null;} return localStorage.getItem(k); },
-  async set(k,v){ if(window.storage){return await window.storage.set(k,v);} localStorage.setItem(k,v); return true; }
+  async get(k){ return localStorage.getItem(k); },
+  async set(k,v){ localStorage.setItem(k,v); return true; }
 };
 
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -146,7 +157,7 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const fresh=()=>({start:today(),log:{},weights:[],rung:1,phaseOverride:null,startWeight:null});
 
 async function load(){ try{ const v=await store.get(KEY); S=v?JSON.parse(v):fresh(); if(!S||!S.start) S=fresh(); }catch(e){ S=fresh(); } }
-async function save(){ try{ saveError=!(await store.set(KEY,JSON.stringify(S))); }catch(e){ saveError=true; } if(tab!=='timer') render(); }
+async function save(st){ stamped=!!st; try{ saveError=!(await store.set(KEY,JSON.stringify(S))); }catch(e){ saveError=true; } if(tab!=='timer') render(); stamped=false; }
 
 const firstDay=()=>Object.keys(S.log).concat(S.start).sort()[0];
 function streak(){
@@ -166,13 +177,24 @@ const sessionsDone=()=>Object.values(S.log).filter(e=>e.mode).length;
 
 function cellClass(date){
   const e=S.log[date];
-  if(e&&e.mode==='off') return 'rest';
+  if(e&&e.mode==='off') return 'off';
   if(e&&e.mode==='floor') return 'floor';
   if(e&&e.mode) return 'full';
   if(daysFrom(date,today())<0) return '';
   if(typeOf(date)==='rest') return 'rest';
   if(date===today()) return '';
   return 'missed';
+}
+
+/* n days of the stamp card from a given date, one column per weekday */
+const mark={full:'full session',floor:'the floor',off:'day off',rest:'Sunday',missed:'no session'};
+function cardGrid(from,n,cls=''){
+  const day=i=>shift(from,i), sun=d=>typeOf(d)==='rest'?' sun':'';
+  const head=Array.from({length:7},(_,i)=>`<div class="day${sun(day(i))}">${parse(day(i)).toLocaleDateString(undefined,{weekday:'short'})}</div>`).join('');
+  return `<div class="grid ${cls}">${head}`+Array.from({length:n},(_,i)=>{
+    const d=day(i), c=cellClass(d);
+    return `<div class="cell ${c}${sun(d)}${d===today()?' today':''}" title="${d}${mark[c]?', '+mark[c]:''}">${parse(d).getDate()}</div>`;
+  }).join('')+`</div>`;
 }
 
 /* ============ TIMER ============ */
@@ -222,11 +244,12 @@ function paint(){
   if(d){
     d.textContent=mmss(tValue());
     d.classList.toggle('ringing',T.ringing);
+    const v=tValue(); d.parentNode.style.setProperty('--p',T.mode==='countdown'?1-v/T.preset:(v%60)/60);
   }
   const b=document.getElementById('startstop');
   if(b) b.textContent=T.running?'Pause':(T.mode==='countdown'&&tValue()<=0?'Reset':'Start');
   const n=document.getElementById('navtimer');
-  if(n) n.textContent=T.running?'Timer ●':'Timer';
+  if(n) n.textContent=T.running?'Timer '+mmss(tValue()):'Timer';
 }
 function tick(){
   if(T.mode==='countdown'&&T.running&&tValue()<=0){
@@ -276,15 +299,15 @@ function timerView(){
     <button data-act="tmode" data-m="countdown" aria-current="${T.mode==='countdown'}">Countdown</button>
     <button data-act="tmode" data-m="stopwatch" aria-current="${T.mode==='stopwatch'}">Stopwatch</button>
   </div>
-  <div class="digits${T.ringing?' ringing':''}" id="digits">0:00</div>
+  <div class="watch" id="watch"><div class="digits${T.ringing?' ringing':''}" id="digits">0:00</div></div>
   <p class="sub" style="text-align:center;margin:0">${T.ringing?'Time. Next set.':(T.mode==='countdown'?`${T.preset} second hold`:'Counting up')}</p>
   ${T.mode==='countdown'?`<div class="chips">${presets.map(p=>
-    `<button class="chip" data-act="preset" data-s="${p}" aria-current="${T.preset===p}">${p<60?p+'s':(p/60)+' min'}</button>`).join('')}</div>`:''}
+    `<button class="chip" data-act="preset" data-s="${p}" aria-current="${T.preset===p}">${p%60?p+'s':(p/60)+' min'}</button>`).join('')}</div>`:''}
   <div class="pair">
     <button class="btn" id="startstop" data-act="startstop">Start</button>
     <button class="btn ghost" data-act="reset" style="flex:0 0 40%">Reset</button>
   </div>
-  <div class="card"><h2>Rest between sets</h2><p>60 to 90 seconds. Longer if you need it — nobody is timing you except this.</p></div>`;
+  <div class="card"><h2>Rest between sets</h2><p>60 to 90 seconds. Longer if you need it. Nobody is timing you except this.</p></div>`;
 }
 
 /* ============ VIEWS ============ */
@@ -308,13 +331,13 @@ function stepsRow(t,e){
 function gripRow(e){
   return `<div class="row">
     <button class="ex" data-act="grip" aria-pressed="${!!e.grip}">
-      <span class="box">✓</span><span class="name">Grip trainer</span><span class="reps">3 × 12 / hand</span>
+      <span class="box">✓</span><span class="name">Grip trainer</span><span class="reps">3 × 12 per hand</span>
     </button></div>`;
 }
 
 function backupCard(){
   return `<div class="card"><h2>Backup</h2>
-    <p>Your log lives in this phone's browser only. Copy it somewhere safe now and then — a note to yourself, a WhatsApp message, anywhere you'll find it again.</p>
+    <p>Your log lives in this phone's browser only. Copy it somewhere safe now and then: a note to yourself, a WhatsApp message, anywhere you'll find it again.</p>
     <button class="btn ghost" data-act="copy">Copy my data</button>
     <textarea id="restorebox" placeholder="Paste a backup here to restore it"></textarea>
     <button class="btn ghost" data-act="restore" style="margin-top:10px">Restore from backup</button>
@@ -326,26 +349,28 @@ function todayView(){
   const label=parse(t).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short'});
   const title=type==='strength'?'Strength':type==='walk'?'Walk':'Rest day';
   let h=`<p class="date">${label}</p><h1>${title}</h1>
-    <p class="sub">Phase ${phaseOf(t)}, ${week<=PLAN_DAYS/7?`week ${week} of ${PLAN_DAYS/7}`:`week ${week}, plan complete`} &nbsp;·&nbsp; ${stepsOf(t).toLocaleString()} steps today</p>`;
+    <p class="sub">Phase ${phaseOf(t)}, ${week<=PLAN_DAYS/7?`week ${week} of ${PLAN_DAYS/7}`:`week ${week} (plan complete)`}. ${stepsOf(t).toLocaleString()} steps today.</p>
+    ${cardGrid(shift(S.start,(week-1)*7),7,'week')}`;
+  const stamp=c=>`<span class="stamp ${c}${stamped?' new':''}">${c==='off'?'休':''}</span>`;
 
   if(e.mode==='off'){
-    h+=`<div class="card done"><span class="big">Day off</span>
-      <p>Logged. Rest is part of it — you'll be better for the next one. Streak intact.</p></div>`;
+    h+=`<div class="card done">${stamp('off')}<span class="big">Day off</span>
+      <p>Logged. Rest is part of it, and you'll be better for the next one. Streak intact.</p></div>`;
   } else if(e.mode==='floor'){
-    h+=`<div class="card done"><span class="big">Floor cleared</span>
+    h+=`<div class="card done">${stamp('floor')}<span class="big">Floor cleared</span>
       <p>You showed up on a day you didn't want to. That's the whole point of the floor. Streak intact.</p></div>`;
   } else if(e.mode){
-    h+=`<div class="card done"><span class="big">Session logged</span>
+    h+=`<div class="card done">${stamp('')}<span class="big">Session logged</span>
       <p>${type==='walk'?'Steps in the bank.':'Strength session done.'} Next one is ${parse(shift(t,1)).toLocaleDateString(undefined,{weekday:'long'})}.</p></div>`;
     if(type!=='walk') h+=stepsRow(t,e);
     if(type==='walk') h+=gripRow(e);
   } else if(type==='rest'){
     h+=`<div class="card"><h2>No mat work today</h2>
-      <p>Sunday rests your muscles, not your legs. Walking is still on — it doesn't interfere with recovery. Weigh in first, before you head out.</p></div>`
+      <p>Sunday rests your muscles, not your legs. Walking is still on, because it doesn't interfere with recovery. Weigh in first, before you head out.</p></div>`
       +weighIn()+stepsRow(t,e);
   } else if(type==='walk'){
     h+=`<div class="card"><h2>${stepsOf(t).toLocaleString()} steps</h2>
-      <p>Outside, one walk or two. Roughly ${Math.round(stepsOf(t)/125)} minutes of actual walking. Grip trainer after, not before — fresh legs for the walk, fresh hands for the grip.</p></div>`;
+      <p>Outside, one walk or two. Roughly ${Math.round(stepsOf(t)/125)} minutes of actual walking. Grip trainer after, not before: fresh legs for the walk, fresh hands for the grip.</p></div>`;
     h+=gripRow(e);
     h+=`<button class="btn" data-act="walked">I walked</button>
       <button class="quiet" data-act="floor">Not feeling it today</button>`;
@@ -356,7 +381,7 @@ function todayView(){
         <button class="ex" data-act="tick" data-i="${i}" aria-pressed="${done.includes(i)}">
           <span class="box">✓</span><span class="name">${esc(name)}</span><span class="reps">${esc(reps)}</span>
         </button>
-        ${secs?`<button class="clock" data-act="timeit" data-s="${secs}" aria-label="Time this hold">◷</button>`:''}
+        ${secs?`<button class="clock" data-act="timeit" data-s="${secs}" aria-label="Time this hold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13.5" r="8"/><path d="M12 13.5V9M9.5 2h5M12 2v3.5"/></svg></button>`:''}
       </div>`).join('');
     h+=stepsRow(t,e);
     h+=`<button class="btn" data-act="finish"${done.length?'':' disabled'}>Finish session</button>
@@ -380,28 +405,25 @@ function floorView(){
   return head + floor + `
     <button class="btn" data-act="didfloor">I did the floor</button>
     <div class="card"><h2>Or genuinely can't today</h2>
-      <p>Too sore to stand, sick, or injured. Log it honestly — it keeps your streak and it tells you something real when you look back.</p>
+      <p>Too sore to stand, sick, or injured. Log it honestly. It keeps your streak and it tells you something real when you look back.</p>
       <button class="btn ghost" data-act="dayoff">Taking today off</button></div>
     <button class="quiet" data-act="back">Actually, I'll do the session</button>`;
 }
 
 function progressView(){
   const end=planEnd()>today()?planEnd():today();   /* after week 9 the grid keeps growing with you */
-  const cells=Array.from({length:daysFrom(S.start,end)+1},(_,i)=>{
-    const d=shift(S.start,i);
-    return `<div class="cell ${cellClass(d)}${d===today()?' today':''}"></div>`;
-  }).join('');
+  const days=Math.ceil((daysFrom(S.start,end)+1)/7)*7;
   const left=daysFrom(today(),planEnd());
   const w=S.weights, base=S.startWeight!=null?S.startWeight:(w[0]&&w[0].kg), lost=(base!=null&&w.length)?(base-w[w.length-1].kg).toFixed(1):null;
 
   let h=`<h1>Progress</h1><p class="sub">${left>1?`${left} days left in the plan`:left===1?'1 day left in the plan':left===0?'Last day of the plan':`Plan finished, still going: week ${weekOf(today())}`}</p>
     <div class="stats">
-      <div class="stat"><span class="big">${streak()}</span><span class="lbl">day streak</span></div>
-      <div class="stat"><span class="big">${sessionsDone()}</span><span class="lbl">sessions logged</span></div>
-      <div class="stat"><span class="big">${lost!==null?lost:'—'}</span><span class="lbl">kg lost</span></div>
+      <div class="stat"><span class="big">${streak()}</span><span class="lbl">days in a row</span></div>
+      <div class="stat"><span class="big">${sessionsDone()}</span><span class="lbl">sessions</span></div>
+      <div class="stat"><span class="big">${lost!==null?lost:0}</span><span class="lbl">kg lost</span></div>
     </div>
-    <div class="grid">${cells}</div>
-    <p class="sub" style="margin-top:12px">Solid red is a full session, dark red is the floor, grey is Sunday.</p>
+    ${cardGrid(S.start,days)}
+    <p class="sub" style="margin-top:12px">A flower is a full session, a circle is the floor and 休 is a day off. Sundays are shaded.</p>
     <div class="card"><h2>Push-up ladder</h2><p>Move up when you can do 3 × 12 clean.</p>`;
   h+=LADDER.map((step,i)=>{
     const n=i+1, cls=n<S.rung?'past':n===S.rung?'now':'future';
@@ -427,7 +449,7 @@ function render(){
   const body = tab==='today'?todayView() : tab==='floor'?floorView() : tab==='timer'?timerView() : progressView();
   const nav = tab==='floor' ? '' : `<nav>
       <button data-act="tab" data-tab="today" aria-current="${tab==='today'}">Today</button>
-      <button id="navtimer" data-act="tab" data-tab="timer" aria-current="${tab==='timer'}">${T.running?'Timer ●':'Timer'}</button>
+      <button id="navtimer" data-act="tab" data-tab="timer" aria-current="${tab==='timer'}">Timer</button>
       <button data-act="tab" data-tab="progress" aria-current="${tab==='progress'}">Progress</button>
     </nav>`;
   document.getElementById('app').innerHTML = body + nav +
@@ -490,12 +512,12 @@ document.addEventListener('click', async ev=>{
     e.grip=!e.grip;
     return save();
   }
-  if(act==='finish'){ S.log[t]={...(S.log[t]||{}),type:typeOf(t),mode:'full'}; return save(); }
-  if(act==='walked'){ S.log[t]={...(S.log[t]||{}),type:'walk',mode:'full'}; return save(); }
+  if(act==='finish'){ S.log[t]={...(S.log[t]||{}),type:typeOf(t),mode:'full'}; return save(true); }
+  if(act==='walked'){ S.log[t]={...(S.log[t]||{}),type:'walk',mode:'full'}; return save(true); }
   if(act==='undo'){ const e=S.log[t]; if(e){ delete e.mode; } return save(); }
-  if(act==='offtofloor'){ S.log[t]={...(S.log[t]||{}),type:typeOf(t),mode:'floor'}; return save(); }
-  if(act==='dayoff'){ S.log[t]={type:typeOf(t),mode:'off'}; tab='today'; return save(); }
-  if(act==='didfloor'){ S.log[t]={type:typeOf(t),mode:'floor'}; tab='today'; return save(); }
+  if(act==='offtofloor'){ S.log[t]={...(S.log[t]||{}),type:typeOf(t),mode:'floor'}; return save(true); }
+  if(act==='dayoff'){ S.log[t]={type:typeOf(t),mode:'off'}; tab='today'; return save(true); }
+  if(act==='didfloor'){ S.log[t]={type:typeOf(t),mode:'floor'}; tab='today'; return save(true); }
   if(act==='phase2'){ S.phaseOverride=2; return save(); }
   if(act==='phase1'){ S.phaseOverride=weekOf(t)<=3?null:1; return save(); }
   if(act==='newround'){ if(!confirm('Start a new 9-week round from today?')) return; S.phaseOverride=2; S.round=(S.round||1)+1; S.start=today(); return save(); }
@@ -522,7 +544,7 @@ document.addEventListener('click', async ev=>{
   catch(e){ document.getElementById('app').innerHTML='<h1>Something broke</h1><p class="sub">'+e.message+'</p>'; }
 })();
 /* works offline once opened: network first, saved copy as fallback */
-if('serviceWorker' in navigator && window.isSecureContext && location.protocol!=='file:' && !window.storage) navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator && window.isSecureContext && location.protocol!=='file:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* if the script itself is damaged, say so instead of hanging on the loading line */
 window.addEventListener('error',e=>{
   const a=document.getElementById('app');

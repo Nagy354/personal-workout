@@ -1,7 +1,7 @@
 // Network first, so updates always show; the saved copy is only used offline.
 // Your workout log is in localStorage and is never touched here.
-const CACHE = 'sportacus-v1';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'sportacus-v2';
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'maru-500.woff2', 'maru-900.woff2', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
