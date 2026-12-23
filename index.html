@@ -1,8 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#171B3D">
 <title>Sportacus</title>
+<meta name="description" content="A 9-week home workout tracker: daily plan, exercise timer, push-up ladder and weight log. Works offline, no account.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sportacus: 9-week home workout tracker">
+<meta property="og:description" content="Daily plan, exercise timer, push-up ladder and weight log. Works offline, no account.">
+<meta property="og:url" content="https://nagy354.github.io/personal-workout/">
+<meta property="og:image" content="https://nagy354.github.io/personal-workout/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
@@ -96,11 +109,12 @@
   .wrow b { color:var(--bone); font-weight:600; }
   .err { color:var(--chili); font-size:14px; margin-top:14px; }
 </style>
-
+</head>
+<body>
 <div id="app"><p class="sub">Opening your log…</p></div>
 
 <script>
-const KEY='sportacus:state', CEREMONY='2026-11-11';
+const KEY='sportacus:state', PLAN_DAYS=63; /* 9 weeks, counted from each person's own first day */
 
 const PHASE1=[['Knee push-ups','2 × 8',0],['Bodyweight squats','2 × 12',0],['Reverse snow angels','2 × 10',0],
   ['Plank','2 × 20 sec',20]];
@@ -122,9 +136,10 @@ const parse=s=>{const[y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d);
 const shift=(s,n)=>{const d=parse(s); d.setDate(d.getDate()+n); return iso(d);};
 const daysFrom=(a,b)=>Math.round((parse(b)-parse(a))/86400000);
 const today=()=>iso(new Date());
+const planEnd=()=>shift(S.start,PLAN_DAYS-1);
 const weekOf=d=>Math.floor(daysFrom(S.start,d)/7)+1;
 const phaseOf=d=>S.phaseOverride||(weekOf(d)<=3?1:2);
-const stepsOf=d=>{const w=weekOf(d); return w<=1?5000:w===2?6500:8000;};
+const stepsOf=d=>{const w=weekOf(d); return S.round>1?8000:w<=1?5000:w===2?6500:8000;};
 const typeOf=d=>{const n=parse(d).getDay(); return n===0?'rest':(n%2===0?'strength':'walk');};
 const plan=d=>phaseOf(d)===1?PHASE1:PHASE2;
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -133,8 +148,9 @@ const fresh=()=>({start:today(),log:{},weights:[],rung:1,phaseOverride:null,star
 async function load(){ try{ const v=await store.get(KEY); S=v?JSON.parse(v):fresh(); if(!S||!S.start) S=fresh(); }catch(e){ S=fresh(); } }
 async function save(){ try{ saveError=!(await store.set(KEY,JSON.stringify(S))); }catch(e){ saveError=true; } if(tab!=='timer') render(); }
 
+const firstDay=()=>Object.keys(S.log).concat(S.start).sort()[0];
 function streak(){
-  let n=0,d=today();
+  let n=0,d=today();const first=firstDay();
   for(;;){
     const e=S.log[d];
     if(e&&e.mode) n++;
@@ -142,7 +158,7 @@ function streak(){
     else if(d===today()){}
     else break;
     d=shift(d,-1);
-    if(daysFrom(S.start,d)<0) break;
+    if(daysFrom(first,d)<0) break;
   }
   return n;
 }
@@ -310,7 +326,7 @@ function todayView(){
   const label=parse(t).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short'});
   const title=type==='strength'?'Strength':type==='walk'?'Walk':'Rest day';
   let h=`<p class="date">${label}</p><h1>${title}</h1>
-    <p class="sub">Phase ${phaseOf(t)}, week ${week} of ${Math.floor(daysFrom(S.start,CEREMONY)/7)+1} &nbsp;·&nbsp; ${stepsOf(t).toLocaleString()} steps today</p>`;
+    <p class="sub">Phase ${phaseOf(t)}, ${week<=PLAN_DAYS/7?`week ${week} of ${PLAN_DAYS/7}`:`week ${week}, plan complete`} &nbsp;·&nbsp; ${stepsOf(t).toLocaleString()} steps today</p>`;
 
   if(e.mode==='off'){
     h+=`<div class="card done"><span class="big">Day off</span>
@@ -370,14 +386,15 @@ function floorView(){
 }
 
 function progressView(){
-  const cells=Array.from({length:daysFrom(S.start,CEREMONY)+1},(_,i)=>{
+  const end=planEnd()>today()?planEnd():today();   /* after week 9 the grid keeps growing with you */
+  const cells=Array.from({length:daysFrom(S.start,end)+1},(_,i)=>{
     const d=shift(S.start,i);
     return `<div class="cell ${cellClass(d)}${d===today()?' today':''}"></div>`;
   }).join('');
-  const left=daysFrom(today(),CEREMONY);
+  const left=daysFrom(today(),planEnd());
   const w=S.weights, base=S.startWeight!=null?S.startWeight:(w[0]&&w[0].kg), lost=(base!=null&&w.length)?(base-w[w.length-1].kg).toFixed(1):null;
 
-  let h=`<h1>Progress</h1><p class="sub">${left>0?`${left} days until the ceremony`:'Ceremony week'}</p>
+  let h=`<h1>Progress</h1><p class="sub">${left>1?`${left} days left in the plan`:left===1?'1 day left in the plan':left===0?'Last day of the plan':`Plan finished, still going: week ${weekOf(today())}`}</p>
     <div class="stats">
       <div class="stat"><span class="big">${streak()}</span><span class="lbl">day streak</span></div>
       <div class="stat"><span class="big">${sessionsDone()}</span><span class="lbl">sessions logged</span></div>
@@ -395,8 +412,11 @@ function progressView(){
 
   const ph=phaseOf(today());
   h+=`<div class="card"><h2>Phase ${ph}</h2>
-    <p>${ph===1?"Four exercises, easing in.":"Six exercises, the full session."} Switches automatically at week 4, or move early if a full week goes by with no soreness and Lite feels done.</p>
+    <p>${ph===1?"Four exercises, easing in.":"Four exercises, harder versions and more sets."} ${ph===1?"Switches automatically at week 4, or move early if a full week goes by with no soreness.":"Three sets of most things. Switch back if it's too much."}</p>
     <button class="btn ghost" data-act="phase${ph===1?2:1}">Switch to Phase ${ph===1?2:1}</button></div>`;
+  if(left<0) h+=`<div class="card"><h2>Another round?</h2>
+    <p>Starts a fresh 9 weeks today. Your streak, sessions, push-up rung and weights stay.</p>
+    <button class="btn ghost" data-act="newround">Start a new 9-week round</button></div>`;
   h+=weighIn();
   if(w.length) h+=`<div class="wlist">`+w.slice().reverse().map(e=>
     `<div class="wrow"><span>${parse(e.date).toLocaleDateString(undefined,{day:'numeric',month:'short'})}</span><b>${e.kg} kg</b></div>`).join('')+`</div>`;
@@ -456,7 +476,7 @@ document.addEventListener('click', async ev=>{
     try{ data=JSON.parse(raw); }catch(e){ notice="That isn't a valid backup. Copy the whole thing, including the brackets."; return render(); }
     if(!data||!data.start||!data.log){ notice="That isn't a valid backup."; return render(); }
     if(!confirm('Replace your current log with this backup? Your current log will be gone.')) return;
-    S={start:data.start, log:data.log||{}, weights:data.weights||[], rung:data.rung||1, phaseOverride:data.phaseOverride||null, startWeight:data.startWeight||null};
+    S={start:data.start, log:data.log||{}, weights:data.weights||[], rung:data.rung||1, phaseOverride:data.phaseOverride||null, round:data.round||1, startWeight:data.startWeight||null};
     notice='Restored.';
     return save();
   }
@@ -477,7 +497,8 @@ document.addEventListener('click', async ev=>{
   if(act==='dayoff'){ S.log[t]={type:typeOf(t),mode:'off'}; tab='today'; return save(); }
   if(act==='didfloor'){ S.log[t]={type:typeOf(t),mode:'floor'}; tab='today'; return save(); }
   if(act==='phase2'){ S.phaseOverride=2; return save(); }
-  if(act==='phase1'){ S.phaseOverride=null; return save(); }
+  if(act==='phase1'){ S.phaseOverride=weekOf(t)<=3?null:1; return save(); }
+  if(act==='newround'){ if(!confirm('Start a new 9-week round from today?')) return; S.phaseOverride=2; S.round=(S.round||1)+1; S.start=today(); return save(); }
   if(act==='rungup'){ S.rung=Math.min(7,S.rung+1); return save(); }
   if(act==='setstart'){
     const inp=document.getElementById('wstart'), kg=parseFloat(inp&&inp.value);
@@ -500,6 +521,8 @@ document.addEventListener('click', async ev=>{
   try{ render(); }
   catch(e){ document.getElementById('app').innerHTML='<h1>Something broke</h1><p class="sub">'+e.message+'</p>'; }
 })();
+/* works offline once opened: network first, saved copy as fallback */
+if('serviceWorker' in navigator && window.isSecureContext && location.protocol!=='file:' && !window.storage) navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* if the script itself is damaged, say so instead of hanging on the loading line */
 window.addEventListener('error',e=>{
   const a=document.getElementById('app');
@@ -507,3 +530,5 @@ window.addEventListener('error',e=>{
     a.innerHTML='<h1>File incomplete</h1><p class="sub">The copy on the server looks truncated. Re-paste index.html and make sure the last line is the closing script tag.</p>';
 });
 </script>
+</body>
+</html>
